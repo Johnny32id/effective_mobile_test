@@ -1,8 +1,6 @@
 """Тесты для проверки авторизации на сайте saucedemo.com."""
 
 import allure
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 from pages.login_page import LoginPage
 
@@ -103,9 +101,7 @@ def test_login_performance_glitch_user(login_page: LoginPage) -> None:
     with allure.step(
         "Проверить переход на страницу каталога (с учетом возможных задержек)"
     ):
-        # Увеличиваем таймаут для этого теста, так как могут быть задержки
-        wait = WebDriverWait(login_page.driver, timeout=30)
-        wait.until(EC.presence_of_element_located(login_page.inventory_container))
+        login_page.wait_for_inventory_page(timeout=30)
 
     with allure.step("Проверить URL страницы"):
         current_url = login_page.get_current_url()

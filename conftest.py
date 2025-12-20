@@ -85,7 +85,6 @@ def driver() -> webdriver.Chrome:
             ) from e
 
     driver = webdriver.Chrome(service=service, options=chrome_options)
-    driver.implicitly_wait(5)
 
     yield driver
 

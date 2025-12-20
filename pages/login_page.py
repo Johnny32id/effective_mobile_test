@@ -110,6 +110,16 @@ class LoginPage:
         except Exception:
             return False
 
+    def wait_for_inventory_page(self, timeout: int = 30) -> None:
+        """
+        Дождаться загрузки страницы каталога товаров.
+
+        Args:
+            timeout: Таймаут ожидания в секундах (по умолчанию 30)
+        """
+        wait = WebDriverWait(self.driver, timeout)
+        wait.until(EC.presence_of_element_located(self.inventory_container))
+
     def get_current_url(self) -> str:
         """
         Получить текущий URL.
